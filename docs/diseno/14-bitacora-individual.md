@@ -22,7 +22,7 @@
 
 **Total de horas:** 15,5 h (5 h el 28, 7 h el 29 y 3,5 h el 30 de noviembre)
 
-**Reflexión personal:** Aprendí a sacar adelante un trabajo en equipo aplicando patrones de ingeniería y cuidando la calidad del software. Separar el dominio de la infraestructura con puertos inyectados y dejar las reglas de Asignar turno dentro de las clases hizo que mi parte se pudiera probar sola y que Fabián la conectara con Reservar máquina y Cerrar mes sin tener que cambiarla. También aprendí a construir sobre el trabajo de un compañero: revisé lo que él integró contra el enunciado, y las funciones de aptitud me dieron confianza de que el diseño seguía en pie después de cada cambio. Mejoraría empezar antes, para tener más tiempo de revisión en conjunto.
+**Reflexión personal:** Aprendí a trabajar en equipo en un proyecto de software real, aplicando patrones de ingeniería y cuidando la calidad desde el inicio. Mi parte tenía que servirle a Fabián, así que separé el dominio de la infraestructura con puertos y adaptadores y dejé declarados desde el principio los puertos de Reservar máquina y Cerrar mes. Gracias a eso él conectó sus dos casos de uso sin tocar Asignar turno, y las funciones de aptitud y las pruebas nos avisaban si alguno rompía el diseño del otro. También aprendí a tomar en cuenta el trabajo de mi compañero: revisé lo que él integró contra el enunciado, ajusté mis secciones a sus decisiones y llegamos juntos a 95 pruebas en verde.
 
 ## Integrante 2: Fabián Sánchez Durán
 
