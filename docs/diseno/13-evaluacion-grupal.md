@@ -1,14 +1,13 @@
 # 13. Evaluación grupal
 
-> Cada integrante completa esta evaluación de forma individual y honesta. Los nombres y las calificaciones las llena el equipo; el documento solo trae la estructura.
+> Cada integrante completa esta evaluación de forma individual y honesta.
 
 ## 13.1 Integrantes
 
 | # | Nombre | Carné | Rol principal en el proyecto |
 |---|---|---|---|
 | 1 | Santiago Villarreal Arley | 2025120897 | Núcleo de Asignar turno, funciones de aptitud y secciones de requerimientos a comportamiento |
-| 2 | | | |
-| 3 | | | |
+| 2 | Fabián Sánchez Durán | 2025064258 | Integración del repositorio, Reservar máquina y Cerrar mes, adaptadores, base de datos, front end en Next.js y secciones de patrones a trazabilidad |
 
 ## 13.2 Distribución del trabajo
 
@@ -26,16 +25,16 @@
 
 ## 13.3 Coevaluación
 
-Escala de 1 (muy por debajo de lo esperado) a 5 (excelente). Cada integrante evalúa a los otros dos y se autoevalúa.
+Escala de 1 (muy por debajo de lo esperado) a 5 (excelente). Cada integrante evalúa al otro y se autoevalúa.
 
-| Criterio | Integrante 1 | Integrante 2 | Integrante 3 |
-|---|---|---|---|
-| Cumplió sus tareas a tiempo | | | |
-| Calidad técnica de su aporte | | | |
-| Comunicación y disponibilidad | | | |
-| Colaboración y apoyo a los demás | | | |
-| Participación en decisiones de diseño | | | |
-| **Promedio** | | | |
+| Criterio | Integrante 1 | Integrante 2 |
+|---|---|---|
+| Cumplió sus tareas a tiempo | | |
+| Calidad técnica de su aporte | | |
+| Comunicación y disponibilidad | | |
+| Colaboración y apoyo a los demás | | |
+| Participación en decisiones de diseño | | |
+| **Promedio** | | |
 
 ## 13.4 Reflexión del equipo
 

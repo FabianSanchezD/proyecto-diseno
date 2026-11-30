@@ -1,6 +1,6 @@
 # 14. Bitácora individual
 
-> Cada integrante mantiene su propia bitácora. Se registra lo que realmente se hizo; este documento solo trae la plantilla.
+> Cada integrante mantiene su propia bitácora y registra lo que realmente hizo.
 
 ## Plantilla de entrada
 
@@ -24,21 +24,20 @@
 
 **Reflexión personal:** qué aprendí, qué aporté, qué mejoraría.
 
-## Integrante 2: (nombre)
+## Integrante 2: Fabián Sánchez Durán
 
 | Fecha | Horas | Actividad | Resultado o artefacto | Decisiones o problemas |
 |---|---|---|---|---|
-| | | | | |
-
-**Total de horas:**
-
-**Reflexión personal:**
-
-## Integrante 3: (nombre)
-
-| Fecha | Horas | Actividad | Resultado o artefacto | Decisiones o problemas |
-|---|---|---|---|---|
-| | | | | |
+| 2026-11-30 | | Creé el repositorio privado, limpié el enunciado y configuré el proyecto Python con pytest | Repositorio proyecto-diseno, docs/enunciado.md y pyproject.toml | Rama main y commits atómicos para que el historial cuente cómo se construyó |
+| 2026-11-30 | | Modelé el dominio: objetos de valor de tiempo, errores, asistentes, usuarios, laboratorios, máquinas, turnos, ofertas, reservas, tarifario y cierre | src/compulab/dominio/ | Decimal para horas y dinero; atributos privados con __slots__ e invariantes en el constructor |
+| 2026-11-30 | | Integré Asignar turno de Santiago con los mismos puertos y dobles de prueba | asignar_turno.py y tests/dobles.py unificados | Pasé sus dobles a tests/dobles.py y su workflow a build.yml |
+| 2026-11-30 | | Programé Reservar máquina (CU-02) y Cerrar mes (CU-03) con una prueba por poscondición y por extensión | reservar_maquina.py, cerrar_mes.py y sus pruebas | Las horas sobre el tope son las últimas en orden cronológico; una semana partida usa el tope de la semana completa |
+| 2026-11-30 | | Hice los adaptadores: reloj del sistema, exportador CSV para Becas y notificador | src/compulab/infraestructura/ y sus pruebas | El CSV usa punto y coma y nunca sobrescribe un archivo existente |
+| 2026-11-30 | | Diseñé la base de datos en PostgreSQL 14 y la validé en una instancia local | db/schema.sql y sección 10 | Exclusión con btree_gist contra traslapes y trigger que vuelve inmutable el cierre |
+| 2026-11-30 | | Escribí patrones, diseño de BD, UX/UI y trazabilidad, e integré las secciones de Santiago | docs/diseno/ con ADR-001 a ADR-009 | La trazabilidad apunta a nombres reales de pruebas |
+| 2026-11-30 | | Pasé las pantallas a Next.js 16, React 19 y Tailwind CSS 4 | frontend/ con panel, horario, reservas y cierre; ADR-008 actualizado | Las reglas del cliente solo dan retroalimentación; la validación que vale es la del servidor |
+| 2026-11-30 | | Agregué el build del front end al CI | Job frontend con lint y build en GitHub Actions; CI en verde | |
+| 2026-11-30 | | Revisé el documento contra el repositorio y copié la versión final al repositorio | Documento en docs/entrega/; 95 pruebas y funciones de aptitud en verde | |
 
 **Total de horas:**
 
