@@ -1,8 +1,9 @@
-# proyecto-diseno · CompuLab
-
-Sistema de administración de los laboratorios de cómputo de la Escuela de Computación
-(reclutamiento de asistentes, horarios, reservas de máquinas y cierre de mes).
-
-El enunciado completo está en [docs/enunciado.md](docs/enunciado.md).
-
-> Las instrucciones de instalación y pruebas (máx. 10 líneas) se agregan cuando exista el núcleo ejecutable.
+# CompuLab: administracion de laboratorios
+Requiere Python 3.11 o superior. Desde la raiz del repositorio:
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m aptitud      # funciones de aptitud: fallan si se rompe el diseno
+python -m pytest       # pruebas de dominio, casos de uso y aptitud
+```
+Pantallas: abrir `frontend/index.html` en el navegador. Diseno: `docs/diseno/`.
