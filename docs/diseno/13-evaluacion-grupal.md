@@ -1,7 +1,5 @@
 # 13. Evaluación grupal
 
-> Cada integrante completa esta evaluación de forma individual y honesta. El grupo está formado solo por dos integrantes, Santiago Villarreal Arley y Fabián Sánchez Durán, por eso las tablas tienen dos columnas en lugar de tres.
-
 ## 13.1 Integrantes
 
 | # | Nombre | Carné | Rol principal en el proyecto |
@@ -29,16 +27,16 @@ Escala de 1 (muy por debajo de lo esperado) a 5 (excelente). Cada integrante eva
 
 | Criterio | Integrante 1 | Integrante 2 |
 |---|---|---|
-| Cumplió sus tareas a tiempo | | |
-| Calidad técnica de su aporte | | |
-| Comunicación y disponibilidad | | |
-| Colaboración y apoyo a los demás | | |
-| Participación en decisiones de diseño | | |
-| **Promedio** | | |
+| Cumplió sus tareas a tiempo | 5 | 5 |
+| Calidad técnica de su aporte | 5 | 5 |
+| Comunicación y disponibilidad | 5 | 5 |
+| Colaboración y apoyo a los demás | 5 | 5 |
+| Participación en decisiones de diseño | 5 | 5 |
+| **Promedio** | 5,0 | 5,0 |
 
 ## 13.4 Reflexión del equipo
 
-- **Qué funcionó bien:**
-- **Qué fue difícil:**
-- **Qué haríamos distinto:**
-- **Decisión de diseño de la que estamos más satisfechos:**
+- **Qué funcionó bien:** Dividir el trabajo por casos de uso con los puertos y los dobles de prueba definidos desde el inicio. Cada uno avanzó por su lado y la integración fue directa porque las interfaces ya estaban acordadas.
+- **Qué fue difícil:** Las reglas del cierre de mes: semanas partidas entre dos meses, horas sobre el tope que se registran sin pagar y tarifas que cambian a mitad de mes. También coordinar todo el trabajo en pocos días.
+- **Qué haríamos distinto:** Empezaríamos antes y acordaríamos desde el primer día la estructura del repositorio y los nombres de los archivos, para no tener que mover cosas al integrar.
+- **Decisión de diseño de la que estamos más satisfechos:** La arquitectura hexagonal con funciones de aptitud en el build. El dominio quedó sin dependencias externas, las 95 pruebas corren en menos de un segundo y el build falla si alguien rompe la regla de capas o mete el reloj en el dominio.
