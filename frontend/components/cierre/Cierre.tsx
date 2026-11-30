@@ -76,7 +76,7 @@ export function Cierre() {
               className={cx(boton.base, boton.primario)}
               onClick={() => { setEntiendo(false); dialogo.current?.showModal(); }}
             >
-              Cerrar noviembre…
+              Cerrar noviembre
             </button>
           )}
         </div>
