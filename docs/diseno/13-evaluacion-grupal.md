@@ -29,12 +29,12 @@ Escala de 1 (muy por debajo de lo esperado) a 5 (excelente). Cada integrante eva
 
 | Criterio | Integrante 1 | Integrante 2 |
 |---|---|---|
-| Cumplió sus tareas a tiempo | | |
-| Calidad técnica de su aporte | | |
-| Comunicación y disponibilidad | | |
-| Colaboración y apoyo a los demás | | |
-| Participación en decisiones de diseño | | |
-| **Promedio** | | |
+| Cumplió sus tareas a tiempo | 5 | 5 |
+| Calidad técnica de su aporte | 5 | 5 |
+| Comunicación y disponibilidad | 5 | 5 |
+| Colaboración y apoyo a los demás | 5 | 5 |
+| Participación en decisiones de diseño | 5 | 5 |
+| **Promedio** | 5,0 | 5,0 |
 
 ## 13.4 Reflexión del equipo
 

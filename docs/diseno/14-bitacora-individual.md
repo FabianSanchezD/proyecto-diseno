@@ -22,7 +22,7 @@
 
 **Total de horas:** 15,5 h (5 h el 28, 7 h el 29 y 3,5 h el 30 de noviembre)
 
-**Reflexión personal:** Aprendí que seguir buenos patrones de diseño desde el inicio ahorra mucho trabajo después. Separar el dominio de la infraestructura con puertos y adaptadores, y poner las reglas en clases con comportamiento en vez de un modelo anémico, permitió que Fabián conectara Reservar máquina y Cerrar mes sin tocar Asignar turno. Las funciones de aptitud fueron clave para que esos patrones no se rompieran por accidente. Mejoraría documentar antes las decisiones de diseño para que el equipo las conozca desde el primer día.
+**Reflexión personal:** Aprendí a sacar adelante un trabajo en equipo aplicando patrones de ingeniería y cuidando la calidad del software. Separar el dominio de la infraestructura con puertos inyectados y dejar las reglas de Asignar turno dentro de las clases hizo que mi parte se pudiera probar sola y que Fabián la conectara con Reservar máquina y Cerrar mes sin tener que cambiarla. También aprendí a construir sobre el trabajo de un compañero: revisé lo que él integró contra el enunciado, y las funciones de aptitud me dieron confianza de que el diseño seguía en pie después de cada cambio. Mejoraría empezar antes, para tener más tiempo de revisión en conjunto.
 
 ## Integrante 2: Fabián Sánchez Durán
 
