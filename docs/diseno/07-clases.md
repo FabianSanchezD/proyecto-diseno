@@ -194,15 +194,41 @@ classDiagram
     class CerrarMes {
         +ejecutar(int, int) ResultadoCierre
     }
-    class Reloj { <<Protocol>> +ahora() datetime }
-    class Notificador { <<Protocol>> +notificar(str, str, str) }
-    class DirectorioInstitucional { <<Protocol>> +es_estudiante_de_la_escuela(str) bool }
-    class RepositorioTurnos { <<Protocol>> +guardar(Turno) +de_asistente() +de_laboratorio() +entre() }
-    class RepositorioReservas { <<Protocol>> }
-    class RepositorioCierres { <<Protocol>> +existe(Periodo) bool +guardar(CierreMensual) }
-    class ProveedorDeTarifas { <<Protocol>> +vigente_en(date) Tarifario }
-    class ExportadorBecas { <<Protocol>> +exportar(CierreMensual) str }
-
+    class Reloj {
+        <<Protocol>>
+        +ahora() datetime
+    }
+    class Notificador {
+        <<Protocol>>
+        +notificar(str, str, str)
+    }
+    class DirectorioInstitucional {
+        <<Protocol>>
+        +es_estudiante_de_la_escuela(str) bool
+    }
+    class RepositorioTurnos {
+        <<Protocol>>
+        +guardar(Turno)
+        +de_asistente()
+        +de_laboratorio()
+        +entre()
+    }
+    class RepositorioReservas {
+        <<Protocol>>
+    }
+    class RepositorioCierres {
+        <<Protocol>>
+        +existe(Periodo) bool
+        +guardar(CierreMensual)
+    }
+    class ProveedorDeTarifas {
+        <<Protocol>>
+        +vigente_en(date) Tarifario
+    }
+    class ExportadorBecas {
+        <<Protocol>>
+        +exportar(CierreMensual) str
+    }
     AsignarTurno --> RepositorioTurnos
     AsignarTurno --> Notificador
     AsignarTurno --> Reloj
