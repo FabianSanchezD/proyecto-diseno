@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel | CompuLab</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra__contenido">
+      <a class="marca" href="index.html">CompuLab <span>Escuela de Computación</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html" aria-current="page">Panel</a>
+        <a href="horario.html">Horario</a>
+        <a href="reservas.html">Reservar máquina</a>
+        <a href="cierre.html">Cierre de mes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="pila">
+    <div>
+      <h1>Panel de Soporte</h1>
+      <p class="subtitulo">Miércoles 9 de diciembre de 2026, 10:20. Lo que requiere atención aparece primero.</p>
+    </div>
+
+    <section aria-labelledby="titulo-ahora">
+      <h2 id="titulo-ahora">Ahora mismo</h2>
+      <div class="rejilla rejilla--4" id="laboratorios"></div>
+    </section>
+
+    <section class="rejilla rejilla--2" aria-label="Pendientes">
+      <div class="tarjeta">
+        <p class="indicador" id="sin-cubrir">0</p>
+        <p>Turnos de esta semana sin responsable</p>
+        <a href="horario.html">Reasignar en el horario</a>
+      </div>
+      <div class="tarjeta">
+        <p class="indicador" id="danadas">0</p>
+        <p>Máquinas fuera de servicio en los cuatro laboratorios</p>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-tareas">
+      <h2 id="titulo-tareas">¿Qué necesita hacer?</h2>
+      <div class="rejilla rejilla--2">
+        <a class="boton boton--secundario" href="horario.html">Armar el horario y asignar turnos</a>
+        <a class="boton boton--secundario" href="reservas.html">Reservar una máquina (estudiantes)</a>
+        <a class="boton boton--secundario" href="cierre.html">Cerrar el mes y generar el archivo para Becas</a>
+        <button class="boton boton--secundario" id="marcar" type="button">Marcar entrada (asistente en la puerta)</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dialogo-marca" aria-labelledby="titulo-marca">
+    <h2 id="titulo-marca">Marcar entrada</h2>
+    <p>Ana Rojas, Laboratorio 1. Turno de 7:00 a 11:00.</p>
+    <div class="aviso aviso--info"><p>Se registra la hora real: <strong id="hora-marca"></strong>. Es la que cuenta para el pago.</p></div>
+    <div class="acciones">
+      <button class="boton boton--secundario" type="button" id="cerrar-marca">Cancelar</button>
+      <button class="boton" type="button" id="ok-marca">Marcar entrada</button>
+    </div>
+  </dialog>
+
+  <script src="js/datos.js"></script>
+  <script src="js/comun.js"></script>
+  <script>
+    (() => {
+      const ahora = { dia: 2, hora: 10 + 20 / 60 };
+      const contenedor = document.getElementById("laboratorios");
+      DATOS.laboratorios.forEach((lab) => {
+        const turno = DATOS.turnos.find(
+          (t) => t.lab === lab.id && t.dia === ahora.dia && t.desde <= ahora.hora && ahora.hora < t.hasta
+        );
+        const abierto = turno && turno.estado === "asignado";
+        const danadas = (DATOS.maquinasFueraDeServicio[lab.id] || []).length;
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta";
+        tarjeta.innerHTML = `
+          <h3>${lab.nombre}</h3>
+          <p class="ayuda" style="margin:0 0 8px">${lab.campus}</p>
+          <span class="insignia ${abierto ? "insignia--exito" : "insignia--error"}">${abierto ? "Abierto" : "Cerrado"}</span>
+          <p style="margin:8px 0 0">${abierto ? `Turno de ${UI.asistente(turno.asistente).nombre.split(" ")[0]} hasta las ${UI.hora(turno.hasta)}` : "No hay asistente de turno"}</p>
+          <p class="ayuda" style="margin:4px 0 0">${lab.maquinas - danadas} de ${lab.maquinas} máquinas en servicio</p>`;
+        contenedor.append(tarjeta);
+      });
+      document.getElementById("sin-cubrir").textContent = DATOS.turnos.filter((t) => t.estado === "vacante").length;
+      document.getElementById("danadas").textContent = Object.values(DATOS.maquinasFueraDeServicio).flat().length;
+
+      const dialogo = document.getElementById("dialogo-marca");
+      document.getElementById("marcar").addEventListener("click", () => {
+        document.getElementById("hora-marca").textContent = new Date().toLocaleTimeString("es-CR", { hour: "2-digit", minute: "2-digit" });
+        dialogo.showModal();
+      });
+      document.getElementById("cerrar-marca").addEventListener("click", () => dialogo.close());
+      document.getElementById("ok-marca").addEventListener("click", () => {
+        dialogo.close();
+        UI.toast("Entrada marcada. El laboratorio queda abierto.");
+      });
+    })();
+  </script>
+</body>
+</html>

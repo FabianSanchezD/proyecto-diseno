@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar máquina | CompuLab</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <div class="barra__contenido">
+      <a class="marca" href="index.html">CompuLab <span>Escuela de Computación</span></a>
+      <nav class="nav" aria-label="Principal">
+        <a href="index.html">Panel</a>
+        <a href="horario.html">Horario</a>
+        <a href="reservas.html" aria-current="page">Reservar máquina</a>
+        <a href="cierre.html">Cierre de mes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="movil pila">
+    <div>
+      <h1>Reservar una máquina</h1>
+      <p class="subtitulo" style="margin-bottom:0">Hola, <span id="nombre"></span>. Reservas de hasta 2 h, una a la vez.</p>
+    </div>
+
+    <section class="tarjeta" aria-labelledby="titulo-cuota">
+      <h2 id="titulo-cuota" style="margin-bottom:4px">Tu semana</h2>
+      <p style="margin:0 0 8px" id="cuota-texto"></p>
+      <div class="barra-progreso" id="cuota-barra" role="progressbar" aria-labelledby="titulo-cuota" aria-valuemin="0" aria-valuemax="6"><span></span></div>
+      <div id="reserva-activa" class="aviso aviso--info" style="margin-top:12px" hidden></div>
+    </section>
+
+    <section class="tarjeta" id="formulario" aria-labelledby="paso-1">
+      <div class="paso"><b>1</b><h2 id="paso-1" style="margin:0">¿Dónde?</h2></div>
+      <div class="chips" id="labs" role="group" aria-label="Laboratorio"></div>
+
+      <div class="paso" style="margin-top:20px"><b>2</b><h2 style="margin:0">¿Cuándo?</h2></div>
+      <div class="chips" id="dias" role="group" aria-label="Día"></div>
+      <div class="fila" style="margin-top:12px">
+        <div>
+          <label for="inicio">Desde</label>
+          <select id="inicio"></select>
+        </div>
+        <div>
+          <label for="duracion">Duración</label>
+          <select id="duracion">
+            <option value="0.5">30 min</option>
+            <option value="1" selected>1 h</option>
+            <option value="1.5">1 h 30 min</option>
+            <option value="2">2 h (máximo)</option>
+          </select>
+        </div>
+      </div>
+      <div id="estado-lab" class="aviso" style="margin-top:12px" aria-live="polite"></div>
+
+      <div class="paso" style="margin-top:20px"><b>3</b><h2 style="margin:0">Elegí una máquina</h2></div>
+      <p class="ayuda" id="resumen-maquinas" style="margin-top:0"></p>
+      <div class="maquinas" id="maquinas" role="group" aria-label="Máquinas"></div>
+
+      <div id="error" class="aviso aviso--error" style="margin-top:16px" role="alert" hidden></div>
+      <button class="boton boton--bloque" id="confirmar" style="margin-top:16px" disabled>Reservar</button>
+    </section>
+
+    <section class="tarjeta pila" id="confirmacion" hidden aria-labelledby="titulo-confirmacion" tabindex="-1">
+      <div class="aviso aviso--exito"><p><strong id="titulo-confirmacion">Reserva confirmada</strong></p></div>
+      <p id="detalle-confirmacion" style="margin:0"></p>
+      <div class="aviso aviso--alerta"><p id="plazo"></p></div>
+      <div class="acciones" style="justify-content:stretch">
+        <button class="boton boton--secundario" id="cancelar">Cancelar reserva</button>
+        <button class="boton" id="otra">Listo</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/datos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/reglas.js"></script>
+  <script src="js/reservas.js"></script>
+</body>
+</html>
