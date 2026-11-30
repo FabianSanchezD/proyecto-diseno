@@ -1,0 +1,10 @@
+[project]
+name = "compulab"
+version = "0.1.0"
+description = "Administracion de los laboratorios de computo de la Escuela de Computacion"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"

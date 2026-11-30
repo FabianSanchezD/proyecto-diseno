@@ -1,6 +1,6 @@
-# Proyecto Diseño · Administración de Laboratorios CompuLab
+# Proyecto Diseño: Administración de Laboratorios CompuLab
 
-Proyecto para hacer en grupos de 3 — **Entrega: 30 de noviembre**
+Proyecto para hacer en grupos de 3. **Entrega: 30 de noviembre**
 
 ## Contexto
 
@@ -20,7 +20,7 @@ La Escuela quiere un sistema que ordene las cuatro cosas: el reclutamiento, el h
 
 ## Reclutamiento
 
-Cada semestre la Coordinación de Soporte abre una convocatoria. Un estudiante se postula indicando en qué bloques horarios podría trabajar y en cuáles laboratorios le serviría. El coordinador de soporte revisa las postulaciones y cita a entrevista a las que le interesan; de la entrevista queda registrado quién la hizo, cuándo y con qué resultado. Después decide: puede admitir al estudiante, y entonces le asigna una categoría —hay dos, y cada una tiene su tarifa por hora—, o puede rechazarlo. Un rechazado se puede volver a postular el semestre siguiente sin ningún impedimento.
+Cada semestre la Coordinación de Soporte abre una convocatoria. Un estudiante se postula indicando en qué bloques horarios podría trabajar y en cuáles laboratorios le serviría. El coordinador de soporte revisa las postulaciones y cita a entrevista a las que le interesan; de la entrevista queda registrado quién la hizo, cuándo y con qué resultado. Después decide: puede admitir al estudiante, y entonces le asigna una categoría (hay dos, y cada una tiene su tarifa por hora), o puede rechazarlo. Un rechazado se puede volver a postular el semestre siguiente sin ningún impedimento.
 
 Un asistente admitido queda activo mientras dure el semestre. Puede renunciar antes, o el coordinador de soporte puede darlo de baja; en cualquiera de los dos casos sus turnos que todavía no han ocurrido quedan sin cubrir, y alguien tiene que enterarse de eso a tiempo para reasignarlos. A un asistente que ya no está activo no se le puede asignar ningún turno nuevo.
 
@@ -61,7 +61,7 @@ El asistente de turno puede marcar una máquina como fuera de servicio cuando se
 
 ## Cierre de mes y pago
 
-El primer día de cada mes se cierra el mes anterior. El sistema consolida, por asistente, las horas que efectivamente trabajó según sus marcas de entrada y salida, y calcula cuánto hay que pagarle. La tarifa base es la de su categoría, la que le asignó el coordinador de soporte en la entrevista. Las horas de turnos que empiezan a las seis de la tarde o después, y las de sábado y domingo, se pagan con un recargo. Las horas trabajadas por encima del tope semanal no se pagan —el sistema debió impedir que se asignaran, pero si de todos modos se trabajaron quedan registradas y sin pagar, y el coordinador de soporte tiene que saberlo—.
+El primer día de cada mes se cierra el mes anterior. El sistema consolida, por asistente, las horas que efectivamente trabajó según sus marcas de entrada y salida, y calcula cuánto hay que pagarle. La tarifa base es la de su categoría, la que le asignó el coordinador de soporte en la entrevista. Las horas de turnos que empiezan a las seis de la tarde o después, y las de sábado y domingo, se pagan con un recargo. Las horas trabajadas por encima del tope semanal no se pagan: el sistema debió impedir que se asignaran, pero si de todos modos se trabajaron quedan registradas y sin pagar, y el coordinador de soporte tiene que saberlo.
 
 Las tarifas de cada categoría y el porcentaje del recargo los fija la Coordinación de Soporte y, según ellos mismos advierten, se los cambian casi cada semestre y casi nunca con tiempo.
 
@@ -81,7 +81,7 @@ La Escuela no eligió la tecnología, pero sí puso condiciones no negociables: 
 
 ## Entregables
 
-### A · Documento de diseño
+### A. Documento de diseño
 
 - Requerimientos, contexto y alcance
 - Casos de uso
@@ -99,7 +99,7 @@ La Escuela no eligió la tecnología, pero sí puso condiciones no negociables: 
 - Descripción y justificación de diseño UX/UI
 - Diseño de BD
 
-### B · Núcleo ejecutable
+### B. Núcleo ejecutable
 
 | Qué | Mínimo exigido |
 |---|---|
@@ -108,5 +108,5 @@ La Escuela no eligió la tecnología, pero sí puso condiciones no negociables: 
 | Clases de dominio | Con sus invariantes verificadas en el constructor y atributos privados. Nada de modelo anémico en las clases que tienen reglas. |
 | Dependencias externas | Declaradas como interfaces (Protocol o clase abstracta) e inyectadas. Ningún acceso real a red, archivos o reloj dentro del dominio. |
 | Pruebas | Al menos una por cada poscondición de los tres contratos entregados, y una por cada extensión documentada. Con dobles de prueba, no con base de datos. |
-| Funciones de aptitud | Al menos dos que verifiquen una propiedad del diseño —p. ej. la regla de dependencia entre capas— y que fallen el build. Cada una con su prueba que le planta una violación a propósito y exige que la encuentre. |
+| Funciones de aptitud | Al menos dos que verifiquen una propiedad del diseño (p. ej. la regla de dependencia entre capas) y que fallen el build. Cada una con su prueba que le planta una violación a propósito y exige que la encuentre. |
 | README | Cómo instalar y cómo correr las pruebas, en no más de diez líneas. Si no corre siguiendo el README, no corre. |
