@@ -1,5 +1,3 @@
-"""Cierre mensual: consolidacion de horas y calculo de pago."""
-
 from __future__ import annotations
 
 from collections import defaultdict
@@ -32,8 +30,6 @@ def redondear(valor: Decimal) -> Decimal:
 
 
 class Incidencia:
-    """Algo que el coordinador de soporte tiene que saber del cierre."""
-
     __slots__ = ("_asistente_id", "_turno_id", "_descripcion")
 
     def __init__(self, asistente_id: str, turno_id: str | None, descripcion: str) -> None:
@@ -133,8 +129,6 @@ class LineaDePago:
 
 
 class CierreMensual:
-    """Resultado inmutable del cierre. Un mes cerrado no se corrige."""
-
     __slots__ = ("_periodo", "_lineas", "_incidencias", "_cerrado_en")
 
     def __init__(
@@ -192,7 +186,6 @@ class CierreMensual:
         raise RecursoNoEncontrado(f"no hay linea para {asistente_id}")
 
     def filas_para_becas(self) -> list[tuple[str, ...]]:
-        """Contenido del archivo que acepta Becas (sin escribirlo)."""
         filas: list[tuple[str, ...]] = [ENCABEZADO_BECAS]
         for linea in sorted(self._lineas, key=lambda l: l.carne):
             filas.append(
@@ -211,8 +204,6 @@ class CierreMensual:
 
 
 class CalculadoraDePago:
-    """Servicio de dominio: de marcas reales a lineas de pago."""
-
     @staticmethod
     def calcular(
         periodo: Periodo,
@@ -225,7 +216,7 @@ class CalculadoraDePago:
 
         for turno in turnos:
             if turno.marca is None:
-                continue  # no cubierto: no hay horas que pagar
+                continue
             asistente_id = turno.asistente_id
             if asistente_id is None:
                 continue
@@ -273,8 +264,7 @@ class CalculadoraDePago:
         hubo_horas_en_el_mes = False
         tope = asistente.tope_horas_semanales
 
-        # Orden cronologico: las horas que pasan el tope son las ultimas.
-        for turno in sorted(turnos, key=lambda t: t.marca.entrada):  # type: ignore[union-attr]
+        for turno in sorted(turnos, key=lambda t: t.marca.entrada):
             semana = turno.franja.semana
             horas = turno.horas_trabajadas
             disponibles = max(Decimal(0), tope - acumulado[semana])
@@ -283,7 +273,7 @@ class CalculadoraDePago:
 
             fecha = turno.franja.inicio.date()
             if not periodo.contiene(fecha):
-                continue  # cuenta para el tope de la semana, pero se paga en otro mes
+                continue
             hubo_horas_en_el_mes = True
             no_pagadas += horas - pagables
             tarifario = tarifario_para(fecha)

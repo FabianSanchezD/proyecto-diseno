@@ -1,5 +1,3 @@
-"""Adaptador del archivo para Becas (usa una carpeta temporal, no la red)."""
-
 from __future__ import annotations
 
 from datetime import datetime

@@ -1,5 +1,3 @@
-"""Comportamiento de las entidades: transiciones de estado y reglas."""
-
 from __future__ import annotations
 
 from datetime import timedelta
@@ -24,9 +22,6 @@ from tests.dobles import en, nuevo_asistente
 
 def turno(id: str = "T1", dia: int = 2, desde: int = 8, hasta: int = 12, quien: str = "ana") -> Turno:
     return Turno(id, "L1", Franja(en(dia, desde), en(dia, hasta)), quien)
-
-
-# Turno y marcas
 
 
 def test_marcas_de_entrada_y_salida_registran_lo_real() -> None:
@@ -63,9 +58,6 @@ def test_recargo_para_turnos_nocturnos_y_de_fin_de_semana() -> None:
     assert turno(desde=18, hasta=21).lleva_recargo
     assert turno(dia=6, desde=9, hasta=11).lleva_recargo
     assert not turno(desde=8, hasta=12).lleva_recargo
-
-
-# Ofertas de cambio
 
 
 def test_oferta_tomada_y_aprobada_transfiere_el_turno() -> None:
@@ -118,9 +110,6 @@ def test_rechazo_devuelve_el_turno_a_quien_lo_ofrecio() -> None:
     oferta.rechazar()
 
     assert t.asistente_id == "ana" and t.estado is EstadoTurno.ASIGNADO
-
-
-# Reservas
 
 
 def test_llegada_dentro_de_la_tolerancia_pone_la_reserva_en_uso() -> None:

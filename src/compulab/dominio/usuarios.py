@@ -1,9 +1,3 @@
-"""Usuarios y roles del sistema.
-
-La identidad la confirma el directorio institucional; aqui solo se modela
-que puede hacer cada rol.
-"""
-
 from __future__ import annotations
 
 from enum import Enum
@@ -56,7 +50,6 @@ class Usuario:
         return self._laboratorio_id
 
     def puede_gestionar_horario(self, laboratorio_id: str) -> bool:
-        """Soporte gestiona todos; un coordinador de laboratorio, solo el suyo."""
         if self._rol is Rol.COORDINADOR_SOPORTE:
             return True
         if self._rol is Rol.COORDINADOR_LABORATORIO:

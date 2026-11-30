@@ -1,5 +1,3 @@
-"""Asistentes estudiantiles admitidos."""
-
 from __future__ import annotations
 
 from datetime import time
@@ -12,8 +10,6 @@ from compulab.dominio.tiempo import Franja
 
 
 class Categoria(Enum):
-    """Las dos categorias de asistente; cada una tiene su tarifa por hora."""
-
     A = "A"
     B = "B"
 
@@ -35,8 +31,6 @@ def _decimal_positivo(valor: object, que: str) -> Decimal:
 
 
 class BloqueDisponible:
-    """Bloque horario semanal que el estudiante declaro en su postulacion."""
-
     __slots__ = ("_dia_semana", "_desde", "_hasta")
 
     def __init__(self, dia_semana: int, desde: time, hasta: time) -> None:
@@ -70,8 +64,6 @@ class BloqueDisponible:
 
 
 class Asistente:
-    """Estudiante admitido como asistente para el semestre."""
-
     __slots__ = (
         "_id",
         "_nombre",
@@ -153,7 +145,6 @@ class Asistente:
         return any(bloque.cubre(franja) for bloque in self._disponibilidad)
 
     def corregir_tope(self, nuevo_tope: Decimal | int | str) -> None:
-        """Becas puede cambiar el tope; soporte lo corrige aqui."""
         self._tope = _decimal_positivo(nuevo_tope, "el tope semanal")
 
     def renunciar(self) -> None:

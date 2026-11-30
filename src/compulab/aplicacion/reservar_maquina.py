@@ -1,5 +1,3 @@
-"""CU-02 Reservar una maquina."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -17,7 +15,6 @@ from compulab.dominio.errores import PermisoDenegado
 from compulab.dominio.reserva import PoliticaDeReservas, Reserva
 from compulab.dominio.tiempo import Franja
 
-# Ventana para buscar los turnos que podrian cubrir la franja pedida.
 _MARGEN_DE_TURNOS = timedelta(days=1)
 
 

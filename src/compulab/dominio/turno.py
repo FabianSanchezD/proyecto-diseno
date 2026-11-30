@@ -1,5 +1,3 @@
-"""Turnos de asistente y sus marcas de entrada y salida."""
-
 from __future__ import annotations
 
 from datetime import datetime, time
@@ -21,8 +19,6 @@ class EstadoTurno(Enum):
     VACANTE = "vacante"
 
 
-# Estados en los que el turno compromete al asistente y mantiene el
-# laboratorio abierto (o lo mantuvo, si ya ocurrio).
 _ESTADOS_VIGENTES = frozenset(
     {
         EstadoTurno.ASIGNADO,
@@ -34,8 +30,6 @@ _ESTADOS_VIGENTES = frozenset(
 
 
 class Marca:
-    """Lo que el asistente estuvo de verdad, no lo que decia el horario."""
-
     __slots__ = ("_entrada", "_salida")
 
     def __init__(self, entrada: datetime, salida: datetime | None = None) -> None:
@@ -71,8 +65,6 @@ class Marca:
 
 
 class Turno:
-    """Un laboratorio, un dia, una hora de inicio, una de fin y un responsable."""
-
     __slots__ = (
         "_id",
         "_laboratorio_id",
@@ -115,7 +107,6 @@ class Turno:
         self._estado = estado
         self._marca = marca
 
-    # Consultas
 
     @property
     def id(self) -> str:
@@ -159,7 +150,6 @@ class Turno:
 
     @property
     def esta_vigente(self) -> bool:
-        """Compromete al asistente y mantiene abierto el laboratorio."""
         return self._estado in _ESTADOS_VIGENTES
 
     @property
@@ -174,7 +164,6 @@ class Turno:
     def lleva_recargo(self) -> bool:
         return self.es_nocturno or self.es_fin_de_semana
 
-    # Comandos
 
     def marcar_entrada(self, momento: datetime) -> None:
         if self._estado not in (EstadoTurno.ASIGNADO, EstadoTurno.OFRECIDO):
@@ -191,7 +180,6 @@ class Turno:
         self._estado = EstadoTurno.CUBIERTO
 
     def cerrar_si_no_se_cubrio(self, ahora: datetime) -> bool:
-        """Si el turno termino sin entrada, queda como no cubierto."""
         if ahora >= self._franja.fin and self._estado in (
             EstadoTurno.ASIGNADO,
             EstadoTurno.OFRECIDO,
@@ -220,7 +208,6 @@ class Turno:
         self._estado = EstadoTurno.ASIGNADO
 
     def quedar_vacante(self) -> None:
-        """El responsable renuncio o fue dado de baja antes del turno."""
         if self._estado not in (EstadoTurno.ASIGNADO, EstadoTurno.OFRECIDO):
             raise EstadoInvalido("solo un turno futuro puede quedar vacante")
         self._asistente_id = None

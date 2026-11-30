@@ -1,9 +1,3 @@
-"""Cada funcion de aptitud se prueba dos veces:
-
-1. El codigo real la cumple (si no, el build falla).
-2. Se le planta una violacion a proposito y se exige que la encuentre.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -25,9 +19,6 @@ def paquete_falso(tmp_path: Path, archivos: dict[str, str]) -> Path:
     for ruta, contenido in archivos.items():
         (raiz / ruta).write_text(contenido)
     return raiz
-
-
-# Funcion 1: regla de dependencias entre capas
 
 
 def test_el_codigo_real_respeta_la_regla_de_dependencias() -> None:
@@ -64,9 +55,6 @@ def test_permite_infraestructura_que_importa_dominio(tmp_path: Path) -> None:
     assert verificar_regla_de_dependencias(raiz) == []
 
 
-# Funcion 2: dominio sin entrada y salida
-
-
 def test_el_dominio_real_no_hace_entrada_y_salida() -> None:
     assert verificar_dominio_sin_io(PAQUETE_REAL) == []
 
@@ -88,9 +76,6 @@ def test_detecta_entrada_y_salida_plantada_en_el_dominio(
 
     violaciones = verificar_dominio_sin_io(raiz)
     assert any(esperado in v.detalle for v in violaciones)
-
-
-# El build: python -m aptitud devuelve codigo de salida distinto de cero
 
 
 def test_el_build_pasa_con_el_codigo_real(capsys: pytest.CaptureFixture[str]) -> None:

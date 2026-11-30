@@ -1,5 +1,3 @@
-"""CU-01 Asignar un turno a un asistente."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

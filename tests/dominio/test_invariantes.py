@@ -1,5 +1,3 @@
-"""Invariantes verificadas en el constructor de las clases de dominio."""
-
 from __future__ import annotations
 
 from datetime import date, datetime, time
@@ -43,7 +41,7 @@ def test_bloque_disponible_valida_dia_y_horas() -> None:
 @pytest.mark.parametrize("tope", [0, -5, "abc"])
 def test_asistente_con_tope_positivo(tope: object) -> None:
     with pytest.raises(DatoInvalido):
-        Asistente("a", "Ana", "2024", Categoria.A, tope, disponibilidad_completa())  # type: ignore[arg-type]
+        Asistente("a", "Ana", "2024", Categoria.A, tope, disponibilidad_completa())
 
 
 def test_asistente_declara_al_menos_un_bloque() -> None:
@@ -54,7 +52,7 @@ def test_asistente_declara_al_menos_un_bloque() -> None:
 def test_asistente_no_expone_atributos_para_escribir() -> None:
     ana = Asistente("a", "Ana", "2024", Categoria.A, 10, disponibilidad_completa())
     with pytest.raises(AttributeError):
-        ana.tope_horas_semanales = 99  # type: ignore[misc]
+        ana.tope_horas_semanales = 99
 
 
 def test_coordinador_de_laboratorio_tiene_laboratorio() -> None:

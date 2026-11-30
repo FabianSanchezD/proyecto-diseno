@@ -1,1 +1,0 @@
-"""Capa de aplicacion: casos de uso que orquestan el dominio a traves de puertos."""

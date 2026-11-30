@@ -1,9 +1,3 @@
-"""Tarifas por categoria y recargo.
-
-Soporte las cambia casi cada semestre y casi nunca con tiempo, asi que no
-viven en el codigo: son datos con fecha de vigencia.
-"""
-
 from __future__ import annotations
 
 from datetime import date
@@ -24,8 +18,6 @@ def _a_decimal(valor: object, que: str) -> Decimal:
 
 
 class Tarifario:
-    """Tarifas y porcentaje de recargo vigentes a partir de una fecha."""
-
     __slots__ = ("_vigente_desde", "_tarifas", "_recargo_porcentaje")
 
     def __init__(
@@ -66,8 +58,6 @@ class Tarifario:
 
 
 class CatalogoDeTarifas:
-    """Historial de tarifarios; responde cual aplica en una fecha."""
-
     __slots__ = ("_tarifarios",)
 
     def __init__(self, tarifarios: Iterable[Tarifario]) -> None:

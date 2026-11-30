@@ -1,5 +1,3 @@
-"""Archivo para Becas en CSV separado por punto y coma, UTF-8."""
-
 from __future__ import annotations
 
 import csv
@@ -16,7 +14,6 @@ class ExportadorBecasCsv:
         self._carpeta.mkdir(parents=True, exist_ok=True)
         ruta = self._carpeta / f"becas-{cierre.periodo}.csv"
         if ruta.exists():
-            # Un mes cerrado no se vuelve a generar.
             raise FileExistsError(f"ya existe {ruta.name}")
         with ruta.open("w", encoding="utf-8", newline="") as archivo:
             escritor = csv.writer(archivo, delimiter=";")

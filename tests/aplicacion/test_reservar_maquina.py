@@ -1,5 +1,3 @@
-"""CU-02 Reservar maquina: una prueba por poscondicion y por extension."""
-
 from __future__ import annotations
 
 from datetime import datetime, timedelta
@@ -32,7 +30,6 @@ from tests.dobles import (
     en,
 )
 
-# El reloj marca el miercoles de la semana de referencia a las 7:00.
 AHORA = en(2, 7)
 
 
@@ -83,9 +80,6 @@ def esc() -> Escenario:
     return Escenario()
 
 
-# Poscondiciones
-
-
 def test_p1_crea_una_reserva_activa(esc: Escenario) -> None:
     reserva = esc.reservar(en(2, 9), en(2, 11))
 
@@ -128,9 +122,6 @@ def test_p5_se_notifica_la_confirmacion_al_estudiante(esc: Escenario) -> None:
 
     (mensaje,) = esc.notificador.para("est1")
     assert "09:15" in mensaje[2]
-
-
-# Extensiones
 
 
 def test_e1_quien_no_es_estudiante_de_la_escuela_no_reserva(esc: Escenario) -> None:

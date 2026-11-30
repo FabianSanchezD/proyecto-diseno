@@ -1,5 +1,3 @@
-"""Laboratorios y maquinas."""
-
 from __future__ import annotations
 
 from enum import Enum
@@ -60,8 +58,6 @@ class Maquina:
 
 
 class Laboratorio:
-    """Un laboratorio tiene un numero fijo de maquinas identificadas."""
-
     __slots__ = ("_id", "_nombre", "_campus", "_maquinas")
 
     def __init__(

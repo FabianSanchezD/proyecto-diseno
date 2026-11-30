@@ -1,5 +1,3 @@
-"""CU-01 Asignar turno: una prueba por poscondicion y por extension."""
-
 from __future__ import annotations
 
 from datetime import datetime, time
@@ -87,9 +85,6 @@ def esc() -> Escenario:
     return Escenario()
 
 
-# Poscondiciones
-
-
 def test_p1_crea_un_turno_con_laboratorio_franja_y_asistente(esc: Escenario) -> None:
     turno = esc.asignar(en(0, 8), en(0, 12))
 
@@ -125,9 +120,6 @@ def test_p5_se_notifica_al_asistente(esc: Escenario) -> None:
     esc.asignar(en(0, 8), en(0, 12))
 
     assert len(esc.notificador.para("ana")) == 1
-
-
-# Extensiones
 
 
 def test_e1_un_coordinador_no_toca_el_horario_de_otro_laboratorio(esc: Escenario) -> None:
@@ -184,10 +176,10 @@ def test_e5_turnos_consecutivos_no_se_traslapan(esc: Escenario) -> None:
 
 
 def test_e6_tope_semanal_excedido(esc: Escenario) -> None:
-    esc.asignar(en(0, 8), en(0, 16))  # 8 h de 10
+    esc.asignar(en(0, 8), en(0, 16))
 
     with pytest.raises(TopeSemanalExcedido):
-        esc.asignar(en(1, 8), en(1, 11))  # llegaria a 11 h
+        esc.asignar(en(1, 8), en(1, 11))
     assert len(esc.turnos.guardados) == 1
 
 
@@ -200,7 +192,7 @@ def test_e6_llegar_exactamente_al_tope_se_permite(esc: Escenario) -> None:
 
 def test_e7_fuera_de_disponibilidad_sin_aceptacion(esc: Escenario) -> None:
     with pytest.raises(FueraDeDisponibilidad):
-        esc.asignar(en(5, 9), en(5, 12))  # sabado, no declarado
+        esc.asignar(en(5, 9), en(5, 12))
     assert esc.notificador.enviados == []
 
 

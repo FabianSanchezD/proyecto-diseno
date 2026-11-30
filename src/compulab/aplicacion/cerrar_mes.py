@@ -1,5 +1,3 @@
-"""CU-03 Cerrar el mes y calcular el pago de cada asistente."""
-
 from __future__ import annotations
 
 from dataclasses import dataclass

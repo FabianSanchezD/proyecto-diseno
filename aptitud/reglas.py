@@ -1,15 +1,3 @@
-"""Funciones de aptitud: verifican propiedades del diseno sobre el codigo.
-
-1. Regla de dependencias entre capas:
-       dominio  <-  aplicacion  <-  infraestructura
-   El dominio no importa nada de las otras capas; la aplicacion no importa
-   infraestructura.
-2. Dominio sin entrada y salida: el dominio no importa modulos de red,
-   archivos, procesos o base de datos, ni lee el reloj del sistema.
-
-Se ejecutan en el build con `python -m aptitud` y desde las pruebas.
-"""
-
 from __future__ import annotations
 
 import ast
@@ -80,7 +68,6 @@ def _capa_de(partes: list[str], paquete: str) -> str | None:
 
 
 def verificar_regla_de_dependencias(raiz_paquete: Path) -> list[Violacion]:
-    """Recorre el paquete y reporta cada importacion que cruza capas al reves."""
     paquete = raiz_paquete.name
     violaciones: list[Violacion] = []
     for archivo in sorted(raiz_paquete.rglob("*.py")):
@@ -97,7 +84,6 @@ def verificar_regla_de_dependencias(raiz_paquete: Path) -> list[Violacion]:
 
 
 def verificar_dominio_sin_io(raiz_paquete: Path) -> list[Violacion]:
-    """El dominio no toca red, archivos, procesos, base de datos ni el reloj."""
     raiz_dominio = raiz_paquete / "dominio"
     violaciones: list[Violacion] = []
     for archivo in sorted(raiz_dominio.rglob("*.py")):

@@ -1,8 +1,3 @@
-"""Dobles de prueba: implementan los puertos en memoria.
-
-Ninguna prueba toca base de datos, red, archivos ni el reloj real.
-"""
-
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
@@ -18,12 +13,10 @@ from compulab.dominio.tiempo import Periodo
 from compulab.dominio.turno import Turno
 from compulab.dominio.usuarios import Usuario
 
-# Semana de referencia para las pruebas: lunes 7 de diciembre de 2026.
 LUNES = date(2026, 12, 7)
 
 
 def en(dia: int, hora: int, minuto: int = 0, lunes: date = LUNES) -> datetime:
-    """Fecha y hora dentro de la semana de referencia (0 = lunes)."""
     return datetime.combine(lunes + timedelta(days=dia), time(hora, minuto))
 
 
@@ -78,10 +71,10 @@ class DirectorioFalso:
 
 
 class _Diccionario:
-    def __init__(self, elementos: list) -> None:  # type: ignore[type-arg]
+    def __init__(self, elementos: list) -> None:
         self._elementos = {e.id: e for e in elementos}
 
-    def obtener(self, id: str):  # type: ignore[no-untyped-def]
+    def obtener(self, id: str):
         try:
             return self._elementos[id]
         except KeyError as error:

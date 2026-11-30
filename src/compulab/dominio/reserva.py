@@ -1,5 +1,3 @@
-"""Reservas de maquinas y la politica que las gobierna."""
-
 from __future__ import annotations
 
 from datetime import datetime, timedelta
@@ -126,7 +124,6 @@ class Reserva:
         self._estado = EstadoReserva.EN_USO
 
     def liberar_si_no_se_presento(self, ahora: datetime) -> bool:
-        """Pasados quince minutos sin llegada, la maquina vuelve a quedar libre."""
         if self._estado is EstadoReserva.ACTIVA and ahora > self.plazo_de_presentacion:
             self._estado = EstadoReserva.LIBERADA
             return True
@@ -138,7 +135,6 @@ class Reserva:
         self._estado = EstadoReserva.FINALIZADA
 
     def cancelar(self, motivo: str) -> None:
-        """Por maquina fuera de servicio o porque el turno se cayo."""
         if not self.ocupa_la_maquina:
             raise EstadoInvalido("la reserva ya no estaba vigente")
         if not motivo or not motivo.strip():
@@ -148,11 +144,8 @@ class Reserva:
 
 
 class PoliticaDeReservas:
-    """Reglas que la Coordinacion de Soporte quiere que se respeten."""
-
     @staticmethod
     def laboratorio_abierto_durante(franja: Franja, turnos: Iterable[Turno]) -> bool:
-        """Hay turnos vigentes que cubren la franja completa, sin huecos."""
         cursor = franja.inicio
         for turno in sorted(
             (t for t in turnos if t.esta_vigente), key=lambda t: t.franja.inicio

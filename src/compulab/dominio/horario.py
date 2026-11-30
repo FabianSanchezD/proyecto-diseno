@@ -1,8 +1,3 @@
-"""Reglas que el horario no puede dejar pasar.
-
-Se aplican al armar el horario y otra vez al aprobar un cambio de turno.
-"""
-
 from __future__ import annotations
 
 from decimal import Decimal
@@ -19,8 +14,6 @@ from compulab.dominio.turno import Turno
 
 
 class ReglasDeAsignacion:
-    """Servicio de dominio sin estado que concentra las tres reglas."""
-
     @staticmethod
     def horas_en_semana(
         turnos: Iterable[Turno], semana: Semana, excluir_turno_id: str | None = None
@@ -40,7 +33,6 @@ class ReglasDeAsignacion:
     def verificar_traslape(
         franja: Franja, turnos: Iterable[Turno], excluir_turno_id: str | None = None
     ) -> None:
-        """Regla 1: nada de traslapes, aunque sean otros laboratorios o campus."""
         for turno in turnos:
             if (
                 turno.esta_vigente
@@ -59,7 +51,6 @@ class ReglasDeAsignacion:
         turnos: Iterable[Turno],
         excluir_turno_id: str | None = None,
     ) -> None:
-        """Regla 2: nadie supera en ninguna semana el tope que fijo Becas."""
         ya_asignadas = cls.horas_en_semana(turnos, franja.semana, excluir_turno_id)
         total = ya_asignadas + franja.horas
         if total > asistente.tope_horas_semanales:
@@ -72,10 +63,6 @@ class ReglasDeAsignacion:
     def verificar_disponibilidad(
         asistente: Asistente, franja: Franja, asistente_acepta: bool
     ) -> bool:
-        """Regla 3: solo bloques declarados, salvo que el asistente acepte.
-
-        Devuelve True si la asignacion queda fuera de disponibilidad (aceptada).
-        """
         if asistente.disponible_en(franja):
             return False
         if not asistente_acepta:
@@ -108,7 +95,6 @@ class ReglasDeAsignacion:
         turnos_del_asistente: Iterable[Turno],
         turno_id: str,
     ) -> None:
-        """Al aprobar un cambio se revisan otra vez traslape y tope."""
         turnos = tuple(turnos_del_asistente)
         asistente.asegurar_activo()
         cls.verificar_traslape(franja, turnos, excluir_turno_id=turno_id)

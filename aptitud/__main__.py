@@ -1,8 +1,3 @@
-"""Ejecuta todas las funciones de aptitud y falla el build si alguna encuentra algo.
-
-Uso: python -m aptitud [ruta del paquete]   (por defecto src/compulab)
-"""
-
 from __future__ import annotations
 
 import sys

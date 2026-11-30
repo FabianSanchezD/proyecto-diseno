@@ -1,5 +1,3 @@
-"""Ofertas de cambio de turno entre asistentes del mismo laboratorio."""
-
 from __future__ import annotations
 
 from datetime import datetime, timedelta
@@ -65,7 +63,6 @@ class OfertaDeTurno:
         return self._turno.franja.inicio - ANTICIPACION_DE_VENCIMIENTO
 
     def tomar(self, asistente_id: str, momento: datetime) -> None:
-        """El primero que la toma se queda con ella."""
         self._exigir(EstadoOferta.ABIERTA)
         if momento >= self.vence_en:
             raise OfertaNoDisponible("la oferta ya vencio")
@@ -75,7 +72,6 @@ class OfertaDeTurno:
         self._estado = EstadoOferta.TOMADA
 
     def retirar(self) -> None:
-        """Quien ofrecio puede retirar mientras nadie la haya tomado."""
         self._exigir(EstadoOferta.ABIERTA)
         self._turno.retirar_oferta()
         self._estado = EstadoOferta.RETIRADA
@@ -98,7 +94,6 @@ class OfertaDeTurno:
         self._estado = EstadoOferta.APROBADA
 
     def rechazar(self) -> None:
-        """El coordinador puede rechazar sin dar razon; el turno vuelve."""
         self._exigir(EstadoOferta.TOMADA)
         self._turno.retirar_oferta()
         self._estado = EstadoOferta.RECHAZADA

@@ -1,5 +1,3 @@
-"""CU-03 Cerrar mes: una prueba por poscondicion y por extension."""
-
 from __future__ import annotations
 
 from datetime import date, datetime
@@ -46,19 +44,14 @@ def trabajado(
 
 def turnos_de_noviembre() -> list[Turno]:
     return [
-        # ana (A, tope 10): 3.5 h base reales de 4 programadas, 3 h nocturnas, 2 h de sabado
         trabajado("N1", "ana", h(2, 8), h(2, 12), salida=h(2, 11, 30)),
         trabajado("N2", "ana", h(3, 18), h(3, 21)),
         trabajado("N3", "ana", h(7, 9), h(7, 11)),
-        # beto (B, tope 4): 6 h en la misma semana, las ultimas 2 pasan el tope
         trabajado("N4", "beto", h(4, 8), h(4, 11)),
         trabajado("N5", "beto", h(5, 8), h(5, 11)),
-        # carla: marco entrada y nunca salida
         Turno("N6", "L1", Franja(h(10, 8), h(10, 12)), "carla",
               estado=EstadoTurno.EN_CURSO, marca=Marca(h(10, 8))),
-        # dani: el turno no se cubrio
         Turno("N7", "L1", Franja(h(12, 8), h(12, 12)), "dani", estado=EstadoTurno.NO_CUBIERTO),
-        # eva (A, tope 4): semana partida; uso su tope el 30 de octubre
         trabajado("O1", "eva", h(30, 8, mes=10), h(30, 12, mes=10)),
         trabajado("N8", "eva", h(1, 10), h(1, 12)),
     ]
@@ -102,23 +95,20 @@ def esc() -> Escenario:
     return Escenario()
 
 
-# Poscondiciones
-
-
 def test_p1_queda_registrado_un_cierre_inmutable_del_periodo(esc: Escenario) -> None:
     cierre = esc.cerrar()
 
     assert esc.cierres.cierres[NOVIEMBRE] is cierre
     assert isinstance(cierre.lineas, tuple)
     with pytest.raises(AttributeError):
-        cierre.lineas = ()  # type: ignore[misc]
+        cierre.lineas = ()
 
 
 def test_p2_una_linea_por_asistente_con_horas_reales_de_sus_marcas(esc: Escenario) -> None:
     cierre = esc.cerrar()
 
     assert {l.asistente_id for l in cierre.lineas} == {"ana", "beto", "eva"}
-    assert cierre.linea_de("ana").horas_pagadas == Decimal("8.50")  # no 9 programadas
+    assert cierre.linea_de("ana").horas_pagadas == Decimal("8.50")
 
 
 def test_p3_nocturnas_y_fin_de_semana_con_recargo(esc: Escenario) -> None:
@@ -126,7 +116,7 @@ def test_p3_nocturnas_y_fin_de_semana_con_recargo(esc: Escenario) -> None:
 
     assert ana.horas_base == Decimal("3.50")
     assert ana.horas_recargo == Decimal("5.00")
-    assert ana.monto == Decimal("22000.00")  # 3.5 x 2000 + 5 x 3000
+    assert ana.monto == Decimal("22000.00")
 
 
 def test_p4_horas_sobre_el_tope_quedan_registradas_y_sin_pagar(esc: Escenario) -> None:
@@ -159,9 +149,6 @@ def test_p6_sin_incidencias_no_se_molesta_al_coordinador() -> None:
     esc.cerrar()
 
     assert esc.notificador.enviados == []
-
-
-# Extensiones
 
 
 def test_e1_no_se_cierra_un_mes_que_no_ha_terminado() -> None:
@@ -221,4 +208,4 @@ def test_e7_cada_turno_usa_la_tarifa_vigente_en_su_fecha() -> None:
         tarifarios=[TARIFARIO, nuevo],
     )
 
-    assert esc.cerrar().linea_de("ana").monto == Decimal("10000.00")  # 2 x 2000 + 2 x 3000
+    assert esc.cerrar().linea_de("ana").monto == Decimal("10000.00")

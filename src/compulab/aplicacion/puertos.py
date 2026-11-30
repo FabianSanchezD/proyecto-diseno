@@ -1,9 +1,3 @@
-"""Puertos: todo lo que los casos de uso necesitan del mundo exterior.
-
-Se declaran como Protocol y se inyectan por constructor. La infraestructura
-(PostgreSQL, correo, archivos, reloj) los implementa; las pruebas usan dobles.
-"""
-
 from __future__ import annotations
 
 from datetime import date, datetime
@@ -28,8 +22,6 @@ class Notificador(Protocol):
 
 
 class DirectorioInstitucional(Protocol):
-    """Operado por el Centro de Computo: dice quien es quien."""
-
     def es_estudiante_de_la_escuela(self, usuario_id: str) -> bool: ...
 
 
@@ -82,12 +74,8 @@ class RepositorioCierres(Protocol):
 
 
 class ProveedorDeTarifas(Protocol):
-    """Lanza TarifarioNoDefinido si no hay tarifas para la fecha."""
-
     def vigente_en(self, fecha: date) -> Tarifario: ...
 
 
 class ExportadorBecas(Protocol):
-    """Genera el archivo que acepta Becas y devuelve su referencia."""
-
     def exportar(self, cierre: CierreMensual) -> str: ...

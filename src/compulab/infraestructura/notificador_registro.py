@@ -1,9 +1,3 @@
-"""Notificador que deja constancia en la bitacora de la aplicacion.
-
-En produccion se reemplaza por el adaptador de la bandeja de salida (outbox)
-que envia correo y notificaciones push; ver ADR-006.
-"""
-
 from __future__ import annotations
 
 import logging

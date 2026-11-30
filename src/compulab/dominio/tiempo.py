@@ -1,9 +1,3 @@
-"""Objetos de valor para manejar tiempo: franjas, semanas y meses.
-
-Ninguna clase de este modulo consulta el reloj del sistema. El "ahora"
-siempre llega desde afuera.
-"""
-
 from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
@@ -15,13 +9,10 @@ _SEGUNDOS_POR_HORA = Decimal(3600)
 
 
 def horas_de(duracion: timedelta) -> Decimal:
-    """Convierte una duracion a horas exactas (Decimal)."""
     return Decimal(int(duracion.total_seconds())) / _SEGUNDOS_POR_HORA
 
 
 class Franja:
-    """Intervalo semiabierto [inicio, fin)."""
-
     __slots__ = ("_inicio", "_fin")
 
     def __init__(self, inicio: datetime, fin: datetime) -> None:
@@ -74,8 +65,6 @@ class Franja:
 
 
 class Semana:
-    """Semana calendario de lunes a domingo."""
-
     __slots__ = ("_lunes",)
 
     def __init__(self, lunes: date) -> None:
@@ -121,8 +110,6 @@ class Semana:
 
 
 class Periodo:
-    """Un mes calendario, unidad del cierre de pagos."""
-
     __slots__ = ("_anio", "_mes")
 
     def __init__(self, anio: int, mes: int) -> None:
@@ -162,11 +149,6 @@ class Periodo:
         return hoy >= self.primer_dia_siguiente
 
     def rango_de_semanas(self) -> tuple[datetime, datetime]:
-        """Desde el lunes de la primera semana hasta el fin de la ultima.
-
-        Hace falta porque el tope de horas es semanal y una semana puede
-        quedar partida entre dos meses.
-        """
         return Semana.de(self.primer_dia).inicio, Semana.de(self.ultimo_dia).fin
 
     def __eq__(self, otro: object) -> bool:
