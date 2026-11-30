@@ -65,7 +65,7 @@ export function Rejilla({
                   key={t.id}
                   style={posicion(t)}
                   className={cx(
-                    "pointer-events-none absolute inset-x-1 overflow-hidden rounded-md border-l-4 px-1.5 py-1 text-xs leading-tight",
+                    "pointer-events-none absolute inset-x-1 overflow-hidden rounded-md border px-1.5 py-1 text-xs leading-tight",
                     t.estado === "vacante"
                       ? "border-alerta bg-alerta-suave"
                       : t.id === ultimo

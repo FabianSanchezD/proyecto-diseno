@@ -62,7 +62,7 @@ export function Aviso({
   ...resto
 }: { tono: Tono; children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={cx("rounded-lg border-l-4 px-3.5 py-3", tonosAviso[tono], className)} {...resto}>
+    <div className={cx("rounded-lg border px-3.5 py-3", tonosAviso[tono], className)} {...resto}>
       {children}
     </div>
   );
