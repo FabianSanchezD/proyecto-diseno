@@ -6,7 +6,7 @@
 
 | # | Nombre | Carné | Rol principal en el proyecto |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Santiago Villarreal Arley | 2025120897 | Núcleo de Asignar turno, funciones de aptitud y secciones de requerimientos a comportamiento |
 | 2 | | | |
 | 3 | | | |
 
