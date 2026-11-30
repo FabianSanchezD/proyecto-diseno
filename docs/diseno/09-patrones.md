@@ -18,7 +18,9 @@
 | Observador (vía eventos y outbox) | Avisos por turno no cubierto, reservas canceladas, horas sin pagar | Quien produce el hecho no conoce a todos los interesados |
 | Plantilla de dobles de prueba: Fake, Spy, Stub | `tests/dobles.py` | Pruebas rápidas y deterministas, sin base de datos |
 | Función de aptitud | `aptitud/reglas.py` | Mantener las propiedades arquitectónicas en el build |
-| Fachada (en el front end) | `window.REGLAS`, `window.UI` | Punto único para las reglas de retroalimentación y utilidades de interfaz |
+| Componentes de presentación y contenedores (React) | `frontend/components/ui.tsx` frente a `Horario`, `Reservas`, `Cierre` | Los componentes de presentación (`Tarjeta`, `Aviso`, `Insignia`) no tienen estado; los contenedores manejan el estado del caso de uso |
+| Proveedor de contexto (React) | `ProveedorToast` y `useToast` | Notificaciones emergentes disponibles en cualquier pantalla sin pasar props |
+| Fachada (en el front end) | `frontend/lib/reglas.ts` | Punto único para las reglas de retroalimentación inmediata |
 
 ## Antipatrones evitados
 

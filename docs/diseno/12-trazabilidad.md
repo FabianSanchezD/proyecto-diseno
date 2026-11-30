@@ -4,20 +4,20 @@
 
 | Req. | Caso de uso | Clases y componentes | Prueba | Pantalla | ADR / QA |
 |---|---|---|---|---|---|
-| RF-07 | CU-01 | `AsignarTurno`, `ReglasDeAsignacion`, `Turno`, `Asistente`, `Franja` | `tests/aplicacion/test_asignar_turno.py` | `horario.html` | ADR-003, QA-04 |
-| RF-08 | CU-01 (E1) | `Usuario.puede_gestionar_horario` | `test_e1_*` de CU-01 | `horario.html` (selector Ver como) | QA-08 |
+| RF-07 | CU-01 | `AsignarTurno`, `ReglasDeAsignacion`, `Turno`, `Asistente`, `Franja` | `tests/aplicacion/test_asignar_turno.py` | `/horario` | ADR-003, QA-04 |
+| RF-08 | CU-01 (E1) | `Usuario.puede_gestionar_horario` | `test_e1_*` de CU-01 | `/horario` (selector Ver como) | QA-08 |
 | RF-09, RF-10, RF-11 | CU-08, CU-09, CU-10 | `OfertaDeTurno`, `ReglasDeAsignacion.verificar_cambio` | `tests/dominio/test_comportamiento.py` (ofertas) | Diseñado | |
-| RF-12, RF-13 | CU-11, CU-16 | `Turno.marcar_entrada`, `marcar_salida`, `cerrar_si_no_se_cubrio`, `Marca` | `test_marcas_*`, `test_turno_que_termina_sin_entrada_*` | `index.html` (Marcar entrada) | QA-09, QA-13 |
-| RF-06 | CU-07 | `Asistente.dar_de_baja`, `Turno.quedar_vacante` | `test_baja_del_asistente_deja_el_turno_vacante` | `horario.html` (Requiere atención) | |
-| RF-14 | CU-13 | Consulta en `RepositorioTurnos` | Diseñado | `horario.html` (Requiere atención) | |
-| RF-15 | CU-02 | `ReservarMaquina`, `PoliticaDeReservas`, `Reserva`, `Maquina` | `tests/aplicacion/test_reservar_maquina.py` | `reservas.html` | ADR-003, QA-01 |
-| RF-16 | CU-02 (P3), CU-16 | `Reserva.liberar_si_no_se_presento` | `test_p3_si_no_llega_*` | `reservas.html` (hora límite) | |
+| RF-12, RF-13 | CU-11, CU-16 | `Turno.marcar_entrada`, `marcar_salida`, `cerrar_si_no_se_cubrio`, `Marca` | `test_marcas_*`, `test_turno_que_termina_sin_entrada_*` | `/` (Marcar entrada) | QA-09, QA-13 |
+| RF-06 | CU-07 | `Asistente.dar_de_baja`, `Turno.quedar_vacante` | `test_baja_del_asistente_deja_el_turno_vacante` | `/horario` (Requiere atención) | |
+| RF-14 | CU-13 | Consulta en `RepositorioTurnos` | Diseñado | `/horario` (Requiere atención) | |
+| RF-15 | CU-02 | `ReservarMaquina`, `PoliticaDeReservas`, `Reserva`, `Maquina` | `tests/aplicacion/test_reservar_maquina.py` | `/reservas` | ADR-003, QA-01 |
+| RF-16 | CU-02 (P3), CU-16 | `Reserva.liberar_si_no_se_presento` | `test_p3_si_no_llega_*` | `/reservas` (hora límite) | |
 | RF-18 | CU-12 | `Maquina.marcar_fuera_de_servicio`, `Reserva.cancelar` | `test_maquina_fuera_de_servicio_cancela_*` | Diseñado | |
 | RF-19 | CU-14 | Vista `uso_maquinas_semanal` | Diseñado | Diseñado | QA-01 |
-| RF-20 | CU-03 | `CerrarMes`, `CalculadoraDePago`, `Tarifario` | `tests/aplicacion/test_cerrar_mes.py` | `cierre.html` | QA-06 |
-| RF-21 | CU-03 (P5) | `CierreMensual.filas_para_becas`, `ExportadorBecasCsv` | `test_p5_*`, `tests/infraestructura/test_exportador_csv.py` | `cierre.html` (Descargar) | |
-| RF-22 | CU-03 (E2) | `CierreMensual` inmutable, trigger en BD | `test_e2_un_mes_cerrado_*`, `test_p1_*` | `cierre.html` (confirmación) | ADR-005, QA-07 |
-| RF-23 | CU-15 | `Tarifario`, `CatalogoDeTarifas`, `ProveedorDeTarifas` | `test_e7_cada_turno_usa_la_tarifa_vigente_en_su_fecha` | `cierre.html` (Tarifas vigentes) | ADR-004, QA-05 |
+| RF-20 | CU-03 | `CerrarMes`, `CalculadoraDePago`, `Tarifario` | `tests/aplicacion/test_cerrar_mes.py` | `/cierre` | QA-06 |
+| RF-21 | CU-03 (P5) | `CierreMensual.filas_para_becas`, `ExportadorBecasCsv` | `test_p5_*`, `tests/infraestructura/test_exportador_csv.py` | `/cierre` (Descargar) | |
+| RF-22 | CU-03 (E2) | `CierreMensual` inmutable, trigger en BD | `test_e2_un_mes_cerrado_*`, `test_p1_*` | `/cierre` (confirmación) | ADR-005, QA-07 |
+| RF-23 | CU-15 | `Tarifario`, `CatalogoDeTarifas`, `ProveedorDeTarifas` | `test_e7_cada_turno_usa_la_tarifa_vigente_en_su_fecha` | `/cierre` (Tarifas vigentes) | ADR-004, QA-05 |
 | Arquitectura | | `aptitud/reglas.py` | `tests/aptitud/test_funciones_de_aptitud.py` | | ADR-009, QA-12 |
 
 ## 12.2 Contratos: poscondiciones y extensiones contra pruebas

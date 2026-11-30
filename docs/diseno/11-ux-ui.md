@@ -1,6 +1,6 @@
 # 11. Descripción y justificación del diseño UX/UI
 
-Las pantallas están en [`frontend/`](../../frontend/) y se abren directamente en el navegador. Usan datos de demostración y no se conectan a la base de datos.
+Las pantallas están en [`frontend/`](../../frontend/): una aplicación Next.js (App Router) con React, TypeScript y Tailwind CSS. Usan datos de demostración (`frontend/lib/datos.ts`) y no se conectan a la base de datos. Se corren con `npm run dev` dentro de `frontend/`.
 
 ## 11.1 Usuarios y contexto de uso
 
@@ -15,10 +15,10 @@ Las pantallas están en [`frontend/`](../../frontend/) y se abren directamente e
 
 | Pantalla | Caso de uso | Decisiones principales |
 |---|---|---|
-| `index.html` Panel | Visión general | Lo urgente primero: estado abierto o cerrado de cada laboratorio, turnos sin responsable y máquinas dañadas; accesos a las tareas frecuentes; marca de entrada en un diálogo de un toque |
-| `horario.html` Horario | CU-01 | Rejilla semanal con la propuesta dibujada en vivo; lista de verificación de las reglas que se actualiza con cada cambio; botón deshabilitado con el motivo explicado |
-| `reservas.html` Reservar | CU-02 | Diseño móvil en tres pasos (dónde, cuándo, máquina); estado del laboratorio en la franja; máquinas con estado escrito, no solo por color; confirmación con hora límite de llegada |
-| `cierre.html` Cierre | CU-03 | Vista previa antes de cerrar; alertas de horas sin pagar e incidencias arriba de la tabla; confirmación explícita porque es irreversible; descarga del archivo para Becas |
+| `/` Panel | Visión general | Lo urgente primero: estado abierto o cerrado de cada laboratorio, turnos sin responsable y máquinas dañadas; accesos a las tareas frecuentes; marca de entrada en un diálogo de un toque |
+| `/horario` Horario | CU-01 | Rejilla semanal con la propuesta dibujada en vivo; lista de verificación de las reglas que se actualiza con cada cambio; botón deshabilitado con el motivo explicado |
+| `/reservas` Reservar | CU-02 | Diseño móvil en tres pasos (dónde, cuándo, máquina); estado del laboratorio en la franja; máquinas con estado escrito, no solo por color; confirmación con hora límite de llegada |
+| `/cierre` Cierre | CU-03 | Vista previa antes de cerrar; alertas de horas sin pagar e incidencias arriba de la tabla; confirmación explícita porque es irreversible; descarga del archivo para Becas |
 
 ## 11.3 Heurísticas de Nielsen aplicadas
 
@@ -42,7 +42,8 @@ Las pantallas están en [`frontend/`](../../frontend/) y se abren directamente e
 - **Ley de Hick:** pocas opciones por paso (chips de laboratorio y día; cuatro duraciones).
 - **Proximidad y región común (Gestalt):** cada paso del flujo de reserva en su propio bloque numerado; tarjetas para agrupar.
 - **Color con significado y redundancia:** el estado nunca se comunica solo con color; siempre hay texto ("Libre", "Ocupada", "Dañada", ✓ y ✕).
-- **Tokens de diseño:** colores, radios y sombras definidos como variables CSS en `:root` para mantener consistencia.
+- **Tokens de diseño:** colores y sombras definidos una sola vez en el bloque `@theme` de Tailwind (`frontend/app/globals.css`); Tailwind genera utilidades con nombre de negocio (`bg-primario`, `text-exito`, `border-borde`) y así todas las pantallas comparten la misma paleta.
+- **Componentes reutilizables:** `Tarjeta`, `Aviso`, `Insignia` y `BarraProgreso` en `frontend/components/ui.tsx` garantizan que el mismo significado se vea igual en todas las pantallas.
 
 ## 11.5 Accesibilidad (WCAG 2.1 AA)
 
@@ -56,8 +57,8 @@ Las pantallas están en [`frontend/`](../../frontend/) y se abren directamente e
 
 ## 11.6 Diseño responsivo
 
-Mobile first: una columna por defecto y rejillas de dos, cuatro o lateral a partir de 720 px. La rejilla semanal se desplaza horizontalmente en pantallas angostas en lugar de comprimirse hasta ser ilegible.
+Mobile first con los puntos de quiebre de Tailwind: una columna por defecto y rejillas de dos (`md:`), cuatro (`lg:`) o con panel lateral (`lg:grid-cols-[1fr_340px]`). La rejilla semanal se desplaza horizontalmente en pantallas angostas en lugar de comprimirse hasta ser ilegible.
 
 ## 11.7 Retroalimentación en el cliente y validación en el servidor
 
-`frontend/js/reglas.js` replica las reglas para responder al instante, pero la validación que vale es la del dominio en el servidor (ADR-008). Si el servidor rechaza algo que el cliente aceptó (por ejemplo, otro coordinador asignó primero), la pantalla muestra el mensaje del servidor y recarga el horario.
+`frontend/lib/reglas.ts` replica las reglas para responder al instante, pero la validación que vale es la del dominio en el servidor (ADR-008). Si el servidor rechaza algo que el cliente aceptó (por ejemplo, otro coordinador asignó primero), la pantalla muestra el mensaje del servidor y recarga el horario.

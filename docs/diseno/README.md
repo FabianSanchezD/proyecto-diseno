@@ -31,7 +31,7 @@ Administración de los laboratorios de cómputo de la Escuela de Computación. E
 | [005](adr/ADR-005-cierre-inmutable.md) | Cierre mensual inmutable |
 | [006](adr/ADR-006-notificaciones-outbox.md) | Notificaciones con bandeja de salida |
 | [007](adr/ADR-007-identidad-oidc.md) | Identidad delegada con Keycloak |
-| [008](adr/ADR-008-frontend-pwa.md) | Front end web responsivo sin framework |
+| [008](adr/ADR-008-frontend-pwa.md) | Front end con Next.js, React y Tailwind CSS |
 | [009](adr/ADR-009-funciones-de-aptitud.md) | Funciones de aptitud en el build |
 
 Los diagramas están en Mermaid y se ven directamente en GitHub.

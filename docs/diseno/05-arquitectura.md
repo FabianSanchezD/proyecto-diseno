@@ -38,7 +38,7 @@ flowchart TB
     nav([Navegador o PWA])
     subgraph TEC[Infraestructura del TEC: contenedores Linux]
         haproxy[HAProxy<br/>balanceo y TLS]
-        web[Nginx<br/>front end estático]
+        web[Next.js<br/>front end React]
         api1[API FastAPI<br/>réplica 1]
         api2[API FastAPI<br/>réplica 2]
         worker[Trabajador<br/>tareas programadas y outbox]
@@ -67,7 +67,7 @@ flowchart TB
 
 | Contenedor | Responsabilidad | Escala |
 |---|---|---|
-| Nginx | Sirve HTML, CSS, JS y el manifiesto PWA | 2 réplicas |
+| Next.js | Front end React con páginas prerenderizadas estáticamente y el manifiesto PWA | 2 réplicas |
 | API FastAPI | Casos de uso síncronos; valida token OIDC; autoriza por rol | 2 o más réplicas, sin estado |
 | Trabajador | Cierre del mes, vencimiento de ofertas, liberación de reservas, turnos no cubiertos, envío de notificaciones (outbox) | 1 activa + 1 en espera; exclusión por `pg_advisory_lock` |
 | PostgreSQL 14 | Fuente de verdad; restricciones de integridad | Primaria + réplica, conmutación con Patroni |
