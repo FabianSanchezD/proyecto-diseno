@@ -1,0 +1,45 @@
+# 13. Evaluación grupal
+
+> Cada integrante completa esta evaluación de forma individual y honesta. Los nombres y las calificaciones las llena el equipo; el documento solo trae la estructura.
+
+## 13.1 Integrantes
+
+| # | Nombre | Carné | Rol principal en el proyecto |
+|---|---|---|---|
+| 1 | | | |
+| 2 | | | |
+| 3 | | | |
+
+## 13.2 Distribución del trabajo
+
+| Entregable | Responsable principal | Apoyo |
+|---|---|---|
+| Requerimientos y casos de uso | | |
+| Atributos de calidad y restricciones | | |
+| Arquitectura y ADR | | |
+| Componentes, clases y comportamiento | | |
+| Patrones y trazabilidad | | |
+| Diseño de base de datos | | |
+| UX/UI y pantallas | | |
+| Dominio y casos de uso ejecutables | | |
+| Pruebas y funciones de aptitud | | |
+
+## 13.3 Coevaluación
+
+Escala de 1 (muy por debajo de lo esperado) a 5 (excelente). Cada integrante evalúa a los otros dos y se autoevalúa.
+
+| Criterio | Integrante 1 | Integrante 2 | Integrante 3 |
+|---|---|---|---|
+| Cumplió sus tareas a tiempo | | | |
+| Calidad técnica de su aporte | | | |
+| Comunicación y disponibilidad | | | |
+| Colaboración y apoyo a los demás | | | |
+| Participación en decisiones de diseño | | | |
+| **Promedio** | | | |
+
+## 13.4 Reflexión del equipo
+
+- **Qué funcionó bien:**
+- **Qué fue difícil:**
+- **Qué haríamos distinto:**
+- **Decisión de diseño de la que estamos más satisfechos:**
