@@ -1,6 +1,6 @@
 # 13. Evaluación grupal
 
-> Cada integrante completa esta evaluación de forma individual y honesta.
+> Cada integrante completa esta evaluación de forma individual y honesta. El grupo está formado solo por dos integrantes, Santiago Villarreal Arley y Fabián Sánchez Durán, por eso las tablas tienen dos columnas en lugar de tres.
 
 ## 13.1 Integrantes
 
@@ -13,15 +13,15 @@
 
 | Entregable | Responsable principal | Apoyo |
 |---|---|---|
-| Requerimientos y casos de uso | | |
-| Atributos de calidad y restricciones | | |
-| Arquitectura y ADR | | |
-| Componentes, clases y comportamiento | | |
-| Patrones y trazabilidad | | |
-| Diseño de base de datos | | |
-| UX/UI y pantallas | | |
-| Dominio y casos de uso ejecutables | | |
-| Pruebas y funciones de aptitud | | |
+| Requerimientos y casos de uso | Santiago Villarreal | Fabián Sánchez |
+| Atributos de calidad y restricciones | Santiago Villarreal | Fabián Sánchez |
+| Arquitectura y ADR | Santiago Villarreal | Fabián Sánchez |
+| Componentes, clases y comportamiento | Santiago Villarreal | Fabián Sánchez |
+| Patrones y trazabilidad | Fabián Sánchez | Santiago Villarreal |
+| Diseño de base de datos | Fabián Sánchez | Santiago Villarreal |
+| UX/UI y pantallas | Fabián Sánchez | Santiago Villarreal |
+| Dominio y casos de uso ejecutables | Fabián Sánchez | Santiago Villarreal |
+| Pruebas y funciones de aptitud | Santiago Villarreal | Fabián Sánchez |
 
 ## 13.3 Coevaluación
 
