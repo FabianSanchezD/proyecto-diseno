@@ -1,6 +1,6 @@
 # Documento de diseño: CompuLab
 
-Administración de los laboratorios de cómputo de la Escuela de Computación. Enunciado original: [`../enunciado.md`](../enunciado.md).
+Administración de los laboratorios de cómputo de la Escuela de Computación. Enunciado original: [`../enunciado.md`](../enunciado.md). Documento entregado (copia del Google Doc): [PDF](../entrega/DisenoSoftware_CompuLab.pdf).
 
 | # | Sección | Archivo |
 |---|---|---|

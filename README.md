@@ -6,4 +6,4 @@ python -m aptitud      # funciones de aptitud: fallan si se rompe el diseno
 python -m pytest       # pruebas de dominio, casos de uso y aptitud
 cd frontend && npm install && npm run dev   # pantallas en http://localhost:3000
 ```
-Diseno: `docs/diseno/`. Front end (Next.js + Tailwind): `frontend/README.md`.
+Diseno: `docs/diseno/`. Documento entregado: `docs/entrega/` (PDF). Front end (Next.js + Tailwind): `frontend/README.md`.

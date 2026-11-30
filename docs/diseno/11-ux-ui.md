@@ -20,6 +20,24 @@ Las pantallas están en [`frontend/`](../../frontend/): una aplicación Next.js 
 | `/reservas` Reservar | CU-02 | Diseño móvil en tres pasos (dónde, cuándo, máquina); estado del laboratorio en la franja; máquinas con estado escrito, no solo por color; confirmación con hora límite de llegada |
 | `/cierre` Cierre | CU-03 | Vista previa antes de cerrar; alertas de horas sin pagar e incidencias arriba de la tabla; confirmación explícita porque es irreversible; descarga del archivo para Becas |
 
+Las figuras siguientes son capturas de las pantallas corriendo con los datos de demostración.
+
+![Panel de inicio](img/panel.png)
+
+*Figura 17. Panel de inicio*
+
+![Pantalla de horario con verificación en vivo](img/horario.png)
+
+*Figura 18. Pantalla de horario con verificación en vivo*
+
+<img src="img/reservas.png" alt="Reserva de máquina en el celular" width="360">
+
+*Figura 19. Reserva de máquina en el celular*
+
+![Cierre de mes](img/cierre.png)
+
+*Figura 20. Cierre de mes*
+
 ## 11.3 Heurísticas de Nielsen aplicadas
 
 | Heurística | Cómo se aplica |
