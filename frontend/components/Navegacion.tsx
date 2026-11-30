@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cx } from "./ui";
@@ -15,11 +16,25 @@ export function Navegacion() {
   const ruta = usePathname();
   return (
     <header className="bg-primario text-white">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
-        <Link href="/" className="text-lg font-bold text-white no-underline">
-          CompuLab <span className="font-normal opacity-85">Escuela de Computación</span>
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-3">
+        <Link
+          href="/"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-lg font-bold text-white no-underline"
+        >
+          <Image
+            src="/logo-tec.png"
+            alt="TEC, Tecnológico de Costa Rica"
+            width={580}
+            height={110}
+            priority
+            className="h-8 w-auto brightness-0 invert"
+          />
+          <span aria-hidden="true" className="hidden h-7 w-px bg-white/40 sm:block" />
+          <span>
+            CompuLab <span className="font-normal opacity-85">Escuela de Computación</span>
+          </span>
         </Link>
-        <nav aria-label="Principal" className="flex flex-wrap gap-1">
+        <nav aria-label="Principal" className="flex flex-wrap justify-center gap-1">
           {ENLACES.map(({ href, texto }) => {
             const actual = ruta === href;
             return (
