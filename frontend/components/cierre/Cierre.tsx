@@ -1,7 +1,5 @@
 "use client";
 
-// CU-03 Cerrar mes: vista previa, confirmación y archivo para Becas.
-
 import { useMemo, useRef, useState } from "react";
 import { Aviso, Insignia, Tarjeta, boton, cx } from "@/components/ui";
 import { INCIDENCIAS_NOVIEMBRE, TARIFARIO } from "@/lib/datos";

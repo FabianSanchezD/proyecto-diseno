@@ -6,7 +6,7 @@ import { buscarAsistente, hora } from "@/lib/formato";
 
 const HORA_INICIO = 7;
 const HORA_FIN = 22;
-const ALTO_HORA = 34; // px
+const ALTO_HORA = 34;
 const HORAS = Array.from({ length: HORA_FIN - HORA_INICIO }, (_, i) => HORA_INICIO + i);
 
 function posicion(f: Franja) {

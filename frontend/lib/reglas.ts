@@ -1,7 +1,3 @@
-// Espejo en el navegador de las reglas del dominio, para dar retroalimentación
-// inmediata. La validación que vale es la del servidor (compulab.dominio);
-// aquí solo se previenen errores antes de enviar.
-
 import {
   MAQUINAS_FUERA_DE_SERVICIO,
   MARCAS_NOVIEMBRE,
@@ -34,8 +30,6 @@ export function disponibleEn(asistente: Asistente, franja: Franja): boolean {
     ([dia, desde, hasta]) => dia === franja.dia && desde <= franja.desde && franja.hasta <= hasta,
   );
 }
-
-// CU-01 Asignar turno ------------------------------------------------------
 
 export interface Verificacion {
   clave: string;
@@ -101,8 +95,6 @@ export function verificarAsignacion(
   ];
 }
 
-// CU-02 Reservar máquina ---------------------------------------------------
-
 export const DURACION_MAXIMA = 2;
 export const CUOTA_SEMANAL = 6;
 
@@ -131,10 +123,6 @@ export function estadoMaquina(
   );
   return ocupada ? "ocupada" : "libre";
 }
-
-// CU-03 Cerrar mes ---------------------------------------------------------
-// Replica CalculadoraDePago: horas reales, recargo nocturno o de fin de
-// semana y horas sobre el tope semanal registradas sin pago.
 
 export interface LineaPago {
   asistente: Asistente;

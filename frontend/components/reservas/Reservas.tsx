@@ -1,7 +1,5 @@
 "use client";
 
-// CU-02 Reservar máquina: flujo en tres pasos pensado para el celular.
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useToast } from "@/components/Toast";
 import { Aviso, BarraProgreso, Tarjeta, boton, campo, cx } from "@/components/ui";
@@ -9,7 +7,7 @@ import { DIAS, DIAS_CORTOS, ESTUDIANTE, LABORATORIOS, RESERVAS, TURNOS, type Fra
 import { buscarLaboratorio, hora, horasTexto, numeroMaquina, opcionesDeHora } from "@/lib/formato";
 import { CUOTA_SEMANAL, DURACION_MAXIMA, estadoMaquina, laboratorioAbierto } from "@/lib/reglas";
 
-const DIAS_DISPONIBLES = [2, 3, 4, 5]; // hoy es miércoles en la demo
+const DIAS_DISPONIBLES = [2, 3, 4, 5];
 const ETIQUETA_ESTADO = { libre: "Libre", ocupada: "Ocupada", danada: "Dañada" } as const;
 
 function Paso({ numero, children }: { numero: number; children: ReactNode }) {
@@ -58,7 +56,6 @@ export function Reservas() {
   const estadoLab = laboratorioAbierto(lab, franja, TURNOS);
   const laboratorio = buscarLaboratorio(lab);
 
-  // Valida en el mismo orden que PoliticaDeReservas y explica en lenguaje simple.
   let problema: string | null = null;
   if (duracion > DURACION_MAXIMA) problema = "Una reserva no puede pasar de 2 horas.";
   else if (!estadoLab.abierto) problema = "El laboratorio estará cerrado en parte de esa franja: no hay asistente de turno.";

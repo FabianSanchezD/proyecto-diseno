@@ -1,7 +1,3 @@
-// Datos de demostración. El front end no se conecta a la base de datos:
-// estos datos imitan lo que devolvería la API.
-// Las horas se expresan en horas decimales (8.5 = 8:30). Día 0 = lunes.
-
 export type Categoria = "A" | "B";
 export type EstadoTurno = "asignado" | "vacante" | "no_cubierto";
 
@@ -19,7 +15,6 @@ export interface Usuario {
   laboratorio: string | null;
 }
 
-/** [día, desde, hasta] */
 export type Bloque = [number, number, number];
 
 export interface Asistente {
@@ -51,7 +46,6 @@ export interface Reserva extends Franja {
   estudiante: string;
 }
 
-/** [asistente, fecha, inicio programado, entrada, salida] */
 export type MarcaMes = [string, string, number, number, number];
 
 export const SEMANA = {
@@ -98,11 +92,9 @@ export const TURNOS: Turno[] = [
   { id: "t8", lab: "L1", asistente: "diego", dia: 3, desde: 7, hasta: 12, estado: "asignado" },
   { id: "t9", lab: "L1", asistente: "carla", dia: 4, desde: 7, hasta: 11, estado: "asignado" },
   { id: "t10", lab: "L1", asistente: "beto", dia: 5, desde: 8, hasta: 12, estado: "asignado" },
-  // Turnos de otros laboratorios: cuentan para traslape y tope.
   { id: "t11", lab: "L3", asistente: "ana", dia: 3, desde: 8, hasta: 11, estado: "asignado" },
   { id: "t12", lab: "L2", asistente: "diego", dia: 5, desde: 9, hasta: 13, estado: "asignado" },
   { id: "t13", lab: "L2", asistente: "carla", dia: 2, desde: 14, hasta: 18, estado: "asignado" },
-  // Semana pasada: terminó sin marca de entrada.
   { id: "t0", lab: "L1", asistente: "beto", dia: -3, desde: 17, hasta: 21, estado: "no_cubierto" },
 ];
 
@@ -123,7 +115,6 @@ export const RESERVAS: Reserva[] = [
 
 export const ESTUDIANTE = { id: "maria", nombre: "María", horasSemana: 2.5 };
 
-/** Momento de referencia de la demo: miércoles 9 de diciembre, 10:20. */
 export const AHORA = { dia: 2, hora: 10 + 20 / 60 };
 
 export const TARIFARIO = { vigenteDesde: "2026-07-01", A: 2000, B: 2500, recargo: 50 };

@@ -1,7 +1,5 @@
 "use client";
 
-// CU-01 Asignar turno: rejilla semanal y formulario con verificación en vivo.
-
 import { useMemo, useState } from "react";
 import { useToast } from "@/components/Toast";
 import { Insignia, Tarjeta, boton, campo, cx } from "@/components/ui";

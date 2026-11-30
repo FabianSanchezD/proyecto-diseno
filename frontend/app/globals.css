@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* Tokens de diseño de CompuLab. Tailwind genera las utilidades a partir de
-   ellos: bg-primario, text-exito, border-borde, etc. */
 @theme {
   --color-primario: #1d4f91;
   --color-primario-oscuro: #143a6b;
