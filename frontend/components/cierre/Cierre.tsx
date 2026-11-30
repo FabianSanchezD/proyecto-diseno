@@ -123,9 +123,7 @@ export function Cierre() {
                   <td className={td}>{l.asistente.categoria}</td>
                   <td className={cx(td, "text-right")}>{horasTexto(l.base)}</td>
                   <td className={cx(td, "text-right")}>{horasTexto(l.recargo)}</td>
-                  <td className={cx(td, "text-right")}>
-                    {l.sinPago > 0 ? <Insignia tono="alerta">{horasTexto(l.sinPago)}</Insignia> : "0 h"}
-                  </td>
+                  <td className={cx(td, "text-right")}>{horasTexto(l.sinPago)}</td>
                   <td className={cx(td, "text-right")}>{moneda(l.monto)}</td>
                 </tr>
               ))}
