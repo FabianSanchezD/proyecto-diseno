@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/* Tokens de diseño de CompuLab. Tailwind genera las utilidades a partir de
+   ellos: bg-primario, text-exito, border-borde, etc. */
+@theme {
+  --color-primario: #1d4f91;
+  --color-primario-oscuro: #143a6b;
+  --color-primario-suave: #e8f0fb;
+  --color-exito: #17734a;
+  --color-exito-suave: #e5f5ec;
+  --color-alerta: #9a5b00;
+  --color-alerta-suave: #fff4e0;
+  --color-error: #b42318;
+  --color-error-suave: #fdecea;
+  --color-texto: #1c2430;
+  --color-texto-suave: #556070;
+  --color-borde: #d8dee8;
+  --color-fondo: #f5f7fb;
+
+  --shadow-tarjeta: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid #f2b705;
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(16 24 40 / 0.45);
+  }
+}
