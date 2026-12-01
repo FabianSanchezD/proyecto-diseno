@@ -1,7 +1,3 @@
--- CompuLab: esquema para PostgreSQL 14.
--- Las reglas de negocio viven en el dominio; la base agrega una segunda
--- barrera para lo que no puede fallar aunque haya concurrencia.
-
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
 -- Catalogos y personas ---------------------------------------------------
